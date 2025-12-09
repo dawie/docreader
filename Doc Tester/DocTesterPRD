@@ -1,0 +1,49 @@
+# PRD - Doc Tester (Automated QA Framework)
+
+## 1. Product Overview
+Doc Tester is an automated quality assurance framework designed to validate the accuracy, performance, and reliability of the Document Reader/Capture system. It leverages synthetic data created by the **Mortgage Doc Generator** to run large-scale extraction tests, comparing the system's output against the ground truth to ensure high fidelity in data extraction.
+
+## 2. Objectives
+- **Automated Validation**: Streamline the testing process by automatically generating, processing, and verifying batches of documents.
+- **Accuracy Benchmarking**: Measure field-level accuracy (Precision, Recall, F1-Score) and OCR confidence.
+- **Regression Testing**: Prevent performance degradation by running standard test suites against new codebase versions.
+- **Integration**: work seamlessly with the `DocGenerator` to source test data.
+
+## 3. Scope
+### In Scope
+- Ingestion of documents (PDF/Images) and corresponding Ground Truth data.
+- Execution of the Document Reader/Extraction pipeline (API or Library integration).
+- Comparison logic (Exact match, Fuzzy match, Date/Currency normalization).
+- Generation of detailed test reports (HTML/CSV).
+- CLI tool for running test suites.
+
+### Out of Scope
+- Fixes to the OCR engine itself (this tool only reports issues).
+- UI for the test runner (CLI only).
+
+## 4. Key Features
+
+| Feature | Description |
+| :--- | :--- |
+| **Ground Truth Ingestion** | Load "Ground Truth" JSON files generated alongside synthetic documents. |
+| **Pipeline Runner** | Orchestrate the sending of documents to the Document Reader and capturing the response. |
+| **Smart Comparator** | Compare extracted values vs. ground truth. Support tolerance for OCR errors (e.g., 'O' vs '0') and formatting differences (dates, currency). |
+| **Batch Processing** | Support processing of hundreds of documents in a single run. |
+| **Performance Tracking** | Log processing time per document to monitor latency. |
+| **Report Generator** | Output a summary report: Overall Accuracy %, Per-Field Accuracy, Error Distribution. |
+
+## 5. Technical Requirements
+- **Language**: Python 3.11+
+- **Dependencies**: `pytest`, `pandas` (for metrics), `rapidfuzz` (for fuzzy matching), `tqdm` (progress bars).
+- **Input**: Directory containing pairs of files: `doc_123.pdf` and `doc_123.json` (Ground Truth).
+- **Integration**: Functional calls to `DocumentReader` components.
+
+## 6. Implementation Workflow
+1. **Update DocGenerator**: Modify the existing `DocGenerator` to export a `.json` metadata file for every generated document (Ground Truth).
+2. **Build Comparator**: Implement a flexible comparison logic class that handles data types (Strings, Dates, Floats).
+3. **Develop Runner**: Create a script that iterates through a folder, calls the extractor, and records results.
+4. **Reporting**: Visualize results using a simple text table or HTML report.
+
+## 7. Success Metrics
+- **Extraction Accuracy**: Target > 90% field accuracy on synthetic sets.
+- **Test Speed**: Ability to validate 100 documents < 5 minutes (depending on OCR performance).

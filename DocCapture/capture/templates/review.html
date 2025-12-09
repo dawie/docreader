@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+
+{% block title %}Review Extracted Data - AI Document Capture{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animate-fade-in">
+    <div class="col-lg-10">
+        <!-- Success Header -->
+        <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+            <i class="bi bi-check-circle-fill me-3 fs-4"></i>
+            <div>
+                <strong>Document processed successfully!</strong><br>
+                <small>
+                    <i class="bi bi-file-earmark me-1"></i>{{ filename }} •
+                    <i class="bi bi-clock me-1"></i>Processing time: {{ processing_time }}s
+                </small>
+            </div>
+        </div>
+
+        <!-- Review Card -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-pencil-square me-2"></i>Review & Edit Extracted Data
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted mb-4">
+                    Please review the automatically extracted fields below. You can edit any field before confirming.
+                </p>
+
+                <form method="post" action="{% url 'confirm' %}">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <!-- Document Type -->
+                        {% if data.document_type %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-file-text me-2"></i>Document Type
+                            </label>
+                            <input type="text" class="form-control" name="document_type"
+                                value="{{ data.document_type }}" readonly>
+                        </div>
+                        {% endif %}
+
+                        <!-- Name -->
+                        {% if data.name %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-person me-2"></i>Full Name
+                            </label>
+                            <input type="text" class="form-control" name="name" value="{{ data.name }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Address -->
+                        {% if data.address %}
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-geo-alt me-2"></i>Address
+                            </label>
+                            <input type="text" class="form-control" name="address" value="{{ data.address }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Date of Birth -->
+                        {% if data.date_of_birth %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-calendar me-2"></i>Date of Birth
+                            </label>
+                            <input type="text" class="form-control" name="date_of_birth"
+                                value="{{ data.date_of_birth }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Income -->
+                        {% if data.income %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-currency-dollar me-2"></i>Income/Salary
+                            </label>
+                            <input type="text" class="form-control" name="income" value="{{ data.income }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Employer -->
+                        {% if data.employer %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-building me-2"></i>Employer
+                            </label>
+                            <input type="text" class="form-control" name="employer" value="{{ data.employer }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- ABN -->
+                        {% if data.abn %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-hash me-2"></i>ABN
+                            </label>
+                            <input type="text" class="form-control" name="abn" value="{{ data.abn }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Account Number -->
+                        {% if data.account_number %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-bank me-2"></i>Account Number
+                            </label>
+                            <input type="text" class="form-control" name="account_number"
+                                value="{{ data.account_number }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- BSB -->
+                        {% if data.bsb %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-bank2 me-2"></i>BSB
+                            </label>
+                            <input type="text" class="form-control" name="bsb" value="{{ data.bsb }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- License Number -->
+                        {% if data.license_number %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-card-heading me-2"></i>License Number
+                            </label>
+                            <input type="text" class="form-control" name="license_number"
+                                value="{{ data.license_number }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Gross Pay -->
+                        {% if data.gross_pay %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-cash me-2"></i>Gross Pay
+                            </label>
+                            <input type="text" class="form-control" name="gross_pay" value="{{ data.gross_pay }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Net Pay -->
+                        {% if data.net_pay %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-wallet2 me-2"></i>Net Pay
+                            </label>
+                            <input type="text" class="form-control" name="net_pay" value="{{ data.net_pay }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Period Start -->
+                        {% if data.period_start %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-calendar-event me-2"></i>Period Start
+                            </label>
+                            <input type="text" class="form-control" name="period_start" value="{{ data.period_start }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Period End -->
+                        {% if data.period_end %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-calendar-check me-2"></i>Period End
+                            </label>
+                            <input type="text" class="form-control" name="period_end" value="{{ data.period_end }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Phone -->
+                        {% if data.phone %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-telephone me-2"></i>Phone
+                            </label>
+                            <input type="text" class="form-control" name="phone" value="{{ data.phone }}">
+                        </div>
+                        {% endif %}
+
+                        <!-- Email -->
+                        {% if data.email %}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="bi bi-envelope me-2"></i>Email
+                            </label>
+                            <input type="email" class="form-control" name="email" value="{{ data.email }}">
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-3 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg flex-grow-1">
+                            <i class="bi bi-check-lg me-2"></i>Confirm Data
+                        </button>
+                        <a href="{% url 'upload' %}" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-arrow-left me-2"></i>Upload New
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- OCR Preview (Collapsible) -->
+        {% if data._ocr_text %}
+        <div class="card mt-4">
+            <div class="card-body">
+                <a class="text-decoration-none d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse" href="#ocrPreview" role="button" aria-expanded="false">
+                    <h6 class="mb-0">
+                        <i class="bi bi-eye me-2"></i>OCR Text Preview
+                    </h6>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <div class="collapse mt-3" id="ocrPreview">
+                    <pre class="bg-light p-3 rounded"
+                        style="max-height: 300px; overflow-y: auto; font-size: 0.85rem;">{{ data._ocr_text }}</pre>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

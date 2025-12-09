@@ -1,0 +1,52 @@
+PRD 2 — AI Document Capture & Prefill Web Application
+1. Product Overview
+
+The AI Document Capture Web App is a Django-based prototype that processes uploaded mortgage-related documents with OCR and a Generative AI model to auto-extract key data fields and prefill an editable form.
+2. Objectives
+
+    Demonstrate end-to-end automated data capture without manual labeling.
+    Perform text extraction via OCR, then structure and interpret fields using an LLM.
+    Provide a minimal web UI for review and correction.
+
+3. Key Features
+Feature	Description
+Document Upload	Users upload documents (PDF, JPG, PNG).
+OCR Processing	Text is extracted locally using pytesseract.
+GenAI Field Extraction	OCR output passed to an AI model (e.g., Gemini or OpenAI API) for structured output (JSON: name, address, income, etc.).
+Prefilled Form Display	Extracted values shown in editable HTML input fields.
+Confirmation Workflow	Users review, edit, and confirm fields.
+API Endpoint	/api/extract exposes the same process for automation testing.
+4. Architecture Overview
+
+[User Upload] → [Django Upload View] → [OCR Engine] → [LLM Field Extraction] 
+→ [Prefilled Form Display] → [User Confirm] → [JSON Response]
+
+5. Technical Requirements
+
+    Language: Python 3.11+
+    Framework: Django 5.x
+    Libraries: pytesseract, Pillow, requests, google-generativeai or openai, Bootstrap
+    Storage: In-memory only (no DB)
+    Deployment: Localhost or Docker
+
+6. Out of Scope
+
+    Persistent data storage.
+    Authentication system.
+    Production-level scalability.
+
+7. Example Endpoints
+Endpoint	Method	Description
+/upload	GET / POST	UI-based document uploader
+/api/extract	POST	AI-powered extraction API (used by Test App)
+8. Acceptance Criteria
+
+    Successfully extracts key fields (≥80% accuracy).
+    Response time ≤10s per document.
+    UI pre-fills editable fields.
+
+9. Success Metrics
+Metric	Target
+Extraction accuracy	≥80%
+Avg. processing time	≤10 seconds
+Uptime	≥99% (local test)
