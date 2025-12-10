@@ -16,7 +16,7 @@ class AIExtractor:
         if self.provider == 'gemini':
             import google.generativeai as genai
             genai.configure(api_key=settings.GEMINI_API_KEY)
-            self.model = genai.GenerativeModel('gemini-1.5-flash')
+            self.model = genai.GenerativeModel('gemini-2.5-flash')
         elif self.provider == 'openai':
             from openai import OpenAI
             self.client = OpenAI(api_key=settings.OPENAI_API_KEY)

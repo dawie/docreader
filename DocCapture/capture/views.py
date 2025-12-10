@@ -4,6 +4,7 @@ Views for document upload, processing, and field extraction.
 import os
 import time
 import tempfile
+import traceback
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -65,6 +66,8 @@ def upload_view(request):
         })
         
     except Exception as e:
+        print(f"ERROR Processing Document: {str(e)}")
+        traceback.print_exc()
         return render(request, 'upload.html', {
             'error': f'Processing failed: {str(e)}'
         })
@@ -113,6 +116,8 @@ def api_extract(request):
         })
         
     except Exception as e:
+        print(f"API ERROR: {str(e)}")
+        traceback.print_exc()
         return JsonResponse({
             'success': False,
             'error': str(e)
@@ -166,7 +171,7 @@ def process_document(uploaded_file):
         validated_data = ai_extractor.validate_extraction(extracted_data)
         
         # Add OCR text for reference (optional)
-        validated_data['_ocr_text'] = ocr_text[:500]  # First 500 chars
+        validated_data['ocr_text_debug'] = ocr_text[:500]  # First 500 chars
         
         return validated_data
         

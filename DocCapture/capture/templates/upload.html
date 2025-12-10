@@ -24,7 +24,7 @@
                     for automatic data extraction using OCR and AI.
                 </p>
 
-                <form method="post" enctype="multipart/form-data" id="uploadForm">
+                <form method="post" enctype="multipart/form-data" id="uploadForm" action="{% url 'upload' %}">
                     {% csrf_token %}
 
                     <div class="mb-4">
